@@ -1,0 +1,28 @@
+{
+  "name": "inngest-notify-demo",
+  "version": "1.0.0",
+  "scripts": {
+    "start": "tsx src/server.ts",
+    "inngest": "inngest-cli dev -u http://localhost:3000/api/inngest --no-discovery",
+    "demo": "tsx scripts/demo.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "license": "MIT",
+  "description": "Course material upload notifications on Inngest: fan-out, retries with backoff, SLA tracking",
+  "dependencies": {
+    "express": "^4.22.3",
+    "inngest": "^4.27.0"
+  },
+  "devDependencies": {
+    "@inngest/test": "^1.0.0",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
+    "inngest-cli": "^1.53.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.12"
+  },
+  "type": "module",
+  "private": true
+}
