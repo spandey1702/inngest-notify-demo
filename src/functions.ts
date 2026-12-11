@@ -18,6 +18,8 @@ export type PipelineConfig = {
   sendConcurrency: number;
 };
 
+export const SEND_RETRIES = 4;
+
 export const backoffMs = (attempt: number, baseMs: number) => baseMs * 2 ** attempt;
 
 const log = (msg: string) => console.log(`${new Date().toISOString()} ${msg}`);
@@ -72,7 +74,7 @@ export function createPipeline(deps: {
     {
       id: "send-notification",
       triggers: [notificationRequested],
-      retries: 4,
+      retries: SEND_RETRIES,
       concurrency: { limit: config.sendConcurrency },
       onFailure: async ({ event, error }) => {
         const req = event.data.event.data;
@@ -99,7 +101,11 @@ export function createPipeline(deps: {
           d.attempts.push({ at: Date.now(), ok: false, error: message, inngestAttempt: attempt });
           if (err instanceof TransientSendError) {
             const wait = backoffMs(attempt, config.backoffBaseMs);
-            log(`[send] ${req.notificationId} failed (${message}), retry in ${wait}ms`);
+            log(
+              attempt < SEND_RETRIES
+                ? `[send] ${req.notificationId} failed (${message}), retry in ${wait}ms`
+                : `[send] ${req.notificationId} failed (${message}), no retries left`,
+            );
             throw new RetryAfterError(message, wait);
           }
           throw err;
