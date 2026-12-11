@@ -6,7 +6,8 @@
     "inngest": "inngest-cli dev -u http://localhost:3000/api/inngest --no-discovery",
     "demo": "tsx scripts/demo.ts",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test:e2e": "RUN_E2E=1 vitest run test/e2e.test.ts"
   },
   "license": "MIT",
   "description": "Course material upload notifications on Inngest: fan-out, retries with backoff, SLA tracking",
