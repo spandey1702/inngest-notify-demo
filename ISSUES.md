@@ -29,7 +29,7 @@ Repro: `npx tsx repros/readme-send.ts`. Delete its `@ts-ignore` line to see the 
 
 Working form: `inngest.send({ name: "app/user.signup", data: { ... } })`.
 
-I found no existing issue or PR for this.
+I found no existing issue or PR for this, so I fixed it in inngest/inngest-js#1937.
 
 ## 2. Dev server retries a `RetryAfterError` up to 1 second early
 

@@ -5,7 +5,7 @@ retry failed sends with exponential backoff, and flag any notification that
 isn't delivered within an SLA. Built on the Inngest TypeScript SDK (v4) and
 run against the local Inngest dev server.
 
-Modeled on the course material upload notification pipeline I built at KeelWorks.
+Modeled on the course material upload notification pipeline I built at Keelworks Foundation.
 
 No real emails are sent and no keys are needed. The email provider is a fake
 that fails on purpose.
