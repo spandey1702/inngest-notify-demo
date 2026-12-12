@@ -17,8 +17,8 @@ Three Inngest functions in `src/functions.ts`:
 1. **fan-out-upload-notifications**, triggered by `course/material.uploaded`.
    It loads the course's learners in a `step.run`, skips anyone who opted out,
    and sends one `notification/requested` event per learner with
-   `step.sendEvent`. The event id is `materialId:learnerId`, so a replayed
-   upload doesn't notify the same learner twice.
+   `step.sendEvent`. The event id is set to `materialId:learnerId`, which
+   Inngest treats as an idempotency key. Replays were not tested here.
 2. **send-notification**, triggered by `notification/requested`. It sends the
    email inside `step.run`. On a provider error it throws a `RetryAfterError`
    with a 2s, 4s, 8s, 16s backoff (4 retries). Sends run with a
@@ -35,8 +35,8 @@ succeeds, always fails `bounce@example.test`, and fails any other send at
 random 20% of the time (`FAIL_RATE`). Delivery records are kept in memory and
 served at `GET /deliveries`.
 
-The SLA is 20 seconds (`SLA_SECONDS`). It's a demo value picked so the breach
-path shows up quickly.
+The SLA is 20 seconds (`SLA_SECONDS`). That number is made up for the demo,
+not taken from the real pipeline. It's short so the breach path shows up quickly.
 
 ## Run it
 

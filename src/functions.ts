@@ -50,8 +50,8 @@ export function createPipeline(deps: {
         "request-notifications",
         plan.learners.map((l) => ({
           name: notificationRequested.name,
-          // Event id doubles as an idempotency key: a replayed upload does not
-          // notify the same learner twice for the same material.
+          // Inngest treats the event id as an idempotency key, so one id per
+          // material and learner. Replays are not tested in this demo.
           id: `${materialId}:${l.id}`,
           data: {
             notificationId: `${materialId}:${l.id}`,
